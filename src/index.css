@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-navy-deep: #071426;
+  --color-navy-primary: #0B2038;
+  --color-navy-surface: #102A43;
+  --color-navy-elevated: #143352;
+  --color-cyan-electric: #00D9E8;
+  --color-teal-brand: #36A8B9;
+}
+
+:root {
+  color-scheme: dark;
+  --ss-bg-deep: #071426;
+  --ss-bg-primary: #0B2038;
+  --ss-bg-surface: #102A43;
+  --ss-bg-elevated: #143352;
+  --ss-accent-cyan: #00D9E8;
+  --ss-accent-teal: #36A8B9;
+  --ss-border: rgba(54, 168, 185, 0.18);
+  --ss-border-strong: rgba(0, 217, 232, 0.34);
+  --ss-text-primary: #F8FAFC;
+  --ss-text-secondary: #9BB7D0;
+  --ss-text-muted: #7090AD;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--ss-bg-primary);
+    color: var(--ss-text-primary);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--ss-bg-primary);
+    color: var(--ss-text-primary);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ss-accent-cyan);
+    outline-offset: 2px;
+  }
+
+  /* Native form controls dark styling */
+  select option {
+    background-color: #0B2038;
+    color: #F8FAFC;
+  }
+}
+
+/* StreamSplit Fintech Surface System */
+.ss-surface {
+  background: linear-gradient(180deg, rgba(19, 49, 78, 0.72) 0%, rgba(16, 42, 67, 0.92) 100%);
+  border: 1px solid var(--ss-border);
+  box-shadow: 0 10px 30px -18px rgba(3, 10, 22, 0.85);
+}
+
+.ss-surface-interactive {
+  background: linear-gradient(180deg, rgba(19, 49, 78, 0.72) 0%, rgba(16, 42, 67, 0.92) 100%);
+  border: 1px solid var(--ss-border);
+  box-shadow: 0 10px 30px -18px rgba(3, 10, 22, 0.85);
+  transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ss-surface-interactive:hover {
+  border-color: var(--ss-border-strong);
+}
+
+.ss-input {
+  background-color: rgba(7, 20, 38, 0.72);
+  border: 1px solid rgba(54, 168, 185, 0.24);
+  color: #F8FAFC;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.ss-input::placeholder {
+  color: #6B89A6;
+}
+
+.ss-input:focus {
+  outline: none;
+  border-color: #00D9E8;
+  box-shadow: 0 0 0 2px rgba(0, 217, 232, 0.16);
+}
+
+.ss-btn-primary {
+  background: linear-gradient(135deg, #00D9E8 0%, #24B7C7 100%);
+  color: #051629;
+  font-weight: 600;
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.ss-btn-primary:hover:not(:disabled) {
+  opacity: 0.92;
+}
+
+.ss-btn-secondary {
+  background-color: rgba(20, 51, 82, 0.8);
+  border: 1px solid rgba(54, 168, 185, 0.25);
+  color: #E2EEF8;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.ss-btn-secondary:hover:not(:disabled) {
+  background-color: rgba(28, 66, 104, 0.92);
+  border-color: rgba(0, 217, 232, 0.36);
+}
+
+.ss-btn-danger {
+  background-color: rgba(159, 18, 57, 0.22);
+  border: 1px solid rgba(251, 113, 133, 0.35);
+  color: #FDA4AF;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.ss-btn-danger:hover:not(:disabled) {
+  background-color: rgba(190, 18, 60, 0.34);
+  border-color: rgba(251, 113, 133, 0.55);
+}
+
+.ss-nav-active {
+  background: linear-gradient(90deg, rgba(0, 217, 232, 0.22) 0%, rgba(54, 168, 185, 0.08) 100%);
+  border: 1px solid rgba(0, 217, 232, 0.34);
+  color: #FFFFFF;
+}
+
+.ss-ambient-wave {
+  background:
+    radial-gradient(640px 260px at 92% -10%, rgba(0, 217, 232, 0.16), transparent 65%),
+    radial-gradient(520px 220px at 74% 8%, rgba(54, 168, 185, 0.12), transparent 70%);
+}
+
+/* Subtle custom scrollbars for dark financial tables & logs */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #071426;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1B3B5C;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2A5680;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

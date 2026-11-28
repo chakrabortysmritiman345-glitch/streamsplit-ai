@@ -1,0 +1,40 @@
+{
+  "displayName": "StreamSplit AI Monthly Gemini & Cloud Run Budget",
+  "budgetFilter": {
+    "projects": [
+      "projects/YOUR_GCP_PROJECT_NUMBER"
+    ],
+    "services": [
+      "services/152E-C115-5142",
+      "services/22B1-99D0-1988"
+    ]
+  },
+  "amount": {
+    "specifiedAmount": {
+      "currencyCode": "USD",
+      "units": "25"
+    }
+  },
+  "thresholdRules": [
+    {
+      "thresholdPercent": 0.5,
+      "spendBasis": "CURRENT_SPEND"
+    },
+    {
+      "thresholdPercent": 0.8,
+      "spendBasis": "CURRENT_SPEND"
+    },
+    {
+      "thresholdPercent": 1.0,
+      "spendBasis": "FORECASTED_SPEND"
+    }
+  ],
+  "notificationsRule": {
+    "pubsubTopic": "projects/YOUR_GCP_PROJECT_ID/topics/streamsplit-billing-alerts",
+    "schemaVersion": "1.0",
+    "monitoringNotificationChannels": [
+      "projects/YOUR_GCP_PROJECT_ID/notificationChannels/YOUR_EMAIL_CHANNEL_ID"
+    ],
+    "disableDefaultIamRecipients": false
+  }
+}

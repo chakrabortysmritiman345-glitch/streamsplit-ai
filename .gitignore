@@ -1,0 +1,61 @@
+# Dependencies & build output
+node_modules/
+build/
+dist/
+coverage/
+
+# OS & editor temporary files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*.tmp
+*.bak
+
+# Logs & runtime exports
+*.log
+logs/
+exports/
+
+# Environment files (keep template only)
+.env
+.env.*
+!.env.example
+
+# Firebase runtime config & private service-account credentials
+firebase-applet-config.json
+!firebase-applet-config.example.json
+*service-account*.json
+*serviceAccount*.json
+firebase-adminsdk-*.json
+google-services.json
+GoogleService-Info.plist
+
+# Private local databases, audit ledgers, usage metrics & backups
+# (Synthetic demo data under data/demo/ is intentionally permitted)
+data/streamsplit_product_db.json
+data/audit_ledger.json
+data/usage_metrics.json
+data/backups/
+data/*.tmp
+backups/
+*.sqlite
+*.sqlite3
+*.db
+!data/demo/streamsplit_demo_db.json
+!data/demo/audit_ledger_demo.json
+
+# Private keys & certificates
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+
+# Local Python caches & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+/public/assets/aistudio/a_clean_modern_dark_ui_dashboard_for_a_fintech_ai_7a2bf537.png

@@ -1,0 +1,33 @@
+{
+  "compiler": {
+    "role": "Gemini 4 Neon — Contract Compiler",
+    "modelId": "gemini-4-neon",
+    "thinkingLevel": "LOW",
+    "defaultThinkingLevel": "LOW",
+    "maxThinkingLevel": "MEDIUM",
+    "allowedThinkingLevels": ["LOW", "MEDIUM"],
+    "pricingPerMillionTokensUsd": {
+      "input": "1.25",
+      "output": "10.00",
+      "thinking": "10.00"
+    }
+  },
+  "auditor": {
+    "role": "Gemini 4 Hydrogen — Webhook Auditor",
+    "modelId": "gemini-4-hydrogen",
+    "thinkingLevel": "LOW",
+    "defaultThinkingLevel": "LOW",
+    "maxThinkingLevel": "MEDIUM",
+    "allowedThinkingLevels": ["LOW", "MEDIUM"],
+    "pricingPerMillionTokensUsd": {
+      "input": "0.15",
+      "output": "0.60",
+      "thinking": "0.60"
+    }
+  },
+  "billingAlerts": {
+    "perRequestWarningUsd": "0.05",
+    "dailyWarningUsd": "2.50",
+    "monthlyBudgetUsd": "25.00"
+  }
+}

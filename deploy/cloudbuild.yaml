@@ -1,0 +1,51 @@
+# Cloud Build pipeline template for StreamSplit AI
+# Run manually only after configuring Artifact Registry, Secret Manager, and GCS bucket.
+substitutions:
+  _REGION: us-central1
+  _SERVICE_NAME: streamsplit-ai
+  _AR_REPO: streamsplit
+  _GCS_DATA_BUCKET: ${PROJECT_ID}-streamsplit-data
+  _GCS_BACKUP_BUCKET: ${PROJECT_ID}-streamsplit-backups
+  _INGRESS: internal-and-cloud-load-balancing
+
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - -t
+      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_AR_REPO}/${_SERVICE_NAME}:${COMMIT_SHA}
+      - -t
+      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_AR_REPO}/${_SERVICE_NAME}:latest
+      - .
+
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - push
+      - --all-tags
+      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_AR_REPO}/${_SERVICE_NAME}
+
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - ${_SERVICE_NAME}
+      - --image=${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_AR_REPO}/${_SERVICE_NAME}:${COMMIT_SHA}
+      - --region=${_REGION}
+      - --platform=managed
+      - --no-allow-unauthenticated
+      - --ingress=${_INGRESS}
+      - --cpu=1
+      - --memory=1Gi
+      - --min-instances=0
+      - --max-instances=5
+      - --concurrency=20
+      - --timeout=180
+      - --set-secrets=GEMINI_API_KEY=streamsplit-gemini-api-key:latest
+      - --set-env-vars=NODE_ENV=production,STREAMSPLIT_DATA_DIR=/mnt/streamsplit-data,STREAMSPLIT_BACKUP_BUCKET=${_GCS_BACKUP_BUCKET},GCS_BACKUP_BUCKET=${_GCS_BACKUP_BUCKET},STREAMSPLIT_DAILY_COST_ALERT_USD=2.50,STREAMSPLIT_MONTHLY_BUDGET_USD=25.00
+      - --add-volume=name=streamsplit-data,type=cloud-storage,bucket=${_GCS_DATA_BUCKET}
+      - --add-volume-mount=volume=streamsplit-data,mount-path=/mnt/streamsplit-data
+
+images:
+  - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_AR_REPO}/${_SERVICE_NAME}:${COMMIT_SHA}
+  - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_AR_REPO}/${_SERVICE_NAME}:latest

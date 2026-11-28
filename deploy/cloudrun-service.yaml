@@ -1,0 +1,70 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: streamsplit-ai
+  annotations:
+    run.googleapis.com/launch-stage: GA
+    run.googleapis.com/ingress: internal-and-cloud-load-balancing
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/minScale: "0"
+        autoscaling.knative.dev/maxScale: "5"
+        run.googleapis.com/execution-environment: gen2
+    spec:
+      serviceAccountName: streamsplit-runner@YOUR_GCP_PROJECT_ID.iam.gserviceaccount.com
+      containerConcurrency: 20
+      timeoutSeconds: 180
+      containers:
+        - image: us-central1-docker.pkg.dev/YOUR_GCP_PROJECT_ID/streamsplit/streamsplit-ai:latest
+          ports:
+            - name: http1
+              containerPort: 8080
+          resources:
+            limits:
+              cpu: "1"
+              memory: 1Gi
+          env:
+            - name: NODE_ENV
+              value: production
+            - name: STREAMSPLIT_DATA_DIR
+              value: /mnt/streamsplit-data
+            - name: STREAMSPLIT_BACKUP_DIR
+              value: /mnt/streamsplit-data/backups
+            - name: GCS_BACKUP_BUCKET
+              value: YOUR_GCP_PROJECT_ID-streamsplit-backups
+            - name: STREAMSPLIT_PER_REQUEST_COST_ALERT_USD
+              value: "0.05"
+            - name: STREAMSPLIT_DAILY_COST_ALERT_USD
+              value: "2.50"
+            - name: STREAMSPLIT_MONTHLY_BUDGET_USD
+              value: "25.00"
+            - name: GEMINI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: streamsplit-gemini-api-key
+                  key: latest
+          volumeMounts:
+            - name: streamsplit-data
+              mountPath: /mnt/streamsplit-data
+          startupProbe:
+            httpGet:
+              path: /api/health
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            failureThreshold: 6
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: 8080
+            periodSeconds: 30
+            timeoutSeconds: 5
+      volumes:
+        - name: streamsplit-data
+          csi:
+            driver: gcsfuse.run.googleapis.com
+            readOnly: false
+            volumeAttributes:
+              bucketName: YOUR_GCP_PROJECT_ID-streamsplit-data

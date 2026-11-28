@@ -1,0 +1,6 @@
+{
+  "name": "StreamSplit AI",
+  "description": "Verifiable contract-to-math revenue engine that compiles legal agreements into structured waterfall rules graphs, executes deterministic Python Decimal payouts, and audits payment webhooks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

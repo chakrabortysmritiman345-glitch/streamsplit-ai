@@ -1,0 +1,36 @@
+[
+  {
+    "seq": 1,
+    "timestamp": "2026-11-28T16:31:55.693Z",
+    "event_type": "PAYOUT_CALCULATED",
+    "contract_id": "SS-SAAS-002",
+    "actor": "Python Decimal (3.11.2)",
+    "summary": "[Sandbox] Calculated USD 32000.00 gross waterfall",
+    "payload_hash": "bda4b0baadaca13c25ed379f7f290bb8a679b1a808bb5db50780e560030714b7",
+    "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "entry_hash": "7cd49e720ffa315a70e626c081e43b2160e675e5fa4492a52f986da493036a3c",
+    "snapshot": {
+      "contract_id": "SS-SAAS-002",
+      "rules_hash": "1cdf545be171c80400b8fda15fdaa6dc22046cc4ca9a719408f3c2bc9b03b042",
+      "inputs": {
+        "gross_revenue": "32000.00",
+        "prior_cumulative_revenue": "0.00",
+        "prior_recouped_by_recipient": {
+          "Studio_A": "0.00"
+        },
+        "rounding_mode": "ROUND_HALF_EVEN"
+      },
+      "recipient_totals": {
+        "Platform_Fee": "1280.00",
+        "Studio_A": "11549.79",
+        "Creator": "19170.21"
+      },
+      "reconciliation_check": {
+        "sum_all_allocations": "32000.00",
+        "gross_revenue": "32000.00",
+        "discrepancy": "0.00",
+        "balanced": true
+      }
+    }
+  }
+]

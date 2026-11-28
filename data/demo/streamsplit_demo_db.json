@@ -1,0 +1,929 @@
+{
+  "schema_version": 5,
+  "migrations_applied": [
+    {
+      "version": 1,
+      "name": "initial_phase5_product_schema",
+      "applied_at": "2026-11-28T16:31:55.627Z"
+    },
+    {
+      "version": 2,
+      "name": "phase6_idempotency_and_webhook_records",
+      "applied_at": "2026-11-28T16:31:55.627Z"
+    },
+    {
+      "version": 3,
+      "name": "phase7_production_auth_and_sessions",
+      "applied_at": "2026-11-28T16:31:55.627Z"
+    },
+    {
+      "version": 4,
+      "name": "phase7b_postgres_schema_alignment",
+      "applied_at": "2026-11-28T16:31:55.627Z"
+    },
+    {
+      "version": 5,
+      "name": "phase7b_webhook_audit_provider",
+      "applied_at": "2026-11-28T16:31:55.627Z"
+    }
+  ],
+  "users": [
+    {
+      "id": "USR-DEMO-ADMIN-001",
+      "email": "demo.admin@northstar-demo.example",
+      "name": "Alex Rivera (Demo Admin)",
+      "password_hash": "8e15d666609a11d26c4695a25756183148de1f617b1cab88e14e131d6211cf78aba75f67763c5758ecb0564c00c71acf451e3673616793ab3b24eefa8021dbc7",
+      "password_salt": "137e96bbd139dfc26c982ba896b89381",
+      "created_at": "2026-11-15T10:00:00.000Z",
+      "account_status": "ACTIVE",
+      "email_verified": true,
+      "firebase_uid": null,
+      "oidc_subject": null,
+      "auth_providers": [
+        "local_legacy"
+      ],
+      "migration_status": "LEGACY_LOCAL",
+      "mfa_enrolled": false,
+      "mfa_factors": [],
+      "sessions_revoked_before": null,
+      "last_login_at": null,
+      "last_reauth_at": null
+    },
+    {
+      "id": "USR-DEMO-REVIEWER-002",
+      "email": "demo.reviewer@northstar-demo.example",
+      "name": "Jordan Lee (Demo Reviewer)",
+      "password_hash": "c834f05d1f044e2c2c6a1a6861b4f59185de453b77b1f93c9a17c07eb328115c51e062146412539344ffa809318d9980be9e58d84e03c39ce83b773312220c0f",
+      "password_salt": "0785bfef7c246b362e4bb4e2de4bfcc5",
+      "created_at": "2026-11-15T10:00:00.000Z",
+      "account_status": "ACTIVE",
+      "email_verified": true,
+      "firebase_uid": null,
+      "oidc_subject": null,
+      "auth_providers": [
+        "local_legacy"
+      ],
+      "migration_status": "LEGACY_LOCAL",
+      "mfa_enrolled": false,
+      "mfa_factors": [],
+      "sessions_revoked_before": null,
+      "last_login_at": null,
+      "last_reauth_at": null
+    }
+  ],
+  "organisations": [
+    {
+      "id": "ORG-DEMO-NORTHSTAR-001",
+      "name": "Northstar Digital Studio (Demo Sandbox)",
+      "slug": "northstar-digital-studio-demo",
+      "org_type": "studio",
+      "is_sandbox": true,
+      "created_by": "USR-DEMO-ADMIN-001",
+      "created_at": "2026-11-15T10:00:00.000Z"
+    }
+  ],
+  "memberships": [
+    {
+      "id": "MEM-DEMO-001",
+      "org_id": "ORG-DEMO-NORTHSTAR-001",
+      "user_id": "USR-DEMO-ADMIN-001",
+      "user_email": "demo.admin@northstar-demo.example",
+      "user_name": "Alex Rivera (Demo Admin)",
+      "role": "ADMIN",
+      "membership_status": "ACTIVE",
+      "invited_by": "USR-DEMO-ADMIN-001",
+      "joined_at": "2026-11-15T10:00:00.000Z"
+    },
+    {
+      "id": "MEM-DEMO-002",
+      "org_id": "ORG-DEMO-NORTHSTAR-001",
+      "user_id": "USR-DEMO-REVIEWER-002",
+      "user_email": "demo.reviewer@northstar-demo.example",
+      "user_name": "Jordan Lee (Demo Reviewer)",
+      "role": "REVIEWER",
+      "membership_status": "ACTIVE",
+      "invited_by": "USR-DEMO-ADMIN-001",
+      "joined_at": "2026-11-15T10:00:00.000Z"
+    }
+  ],
+  "pending_invites": [],
+  "contracts": [
+    {
+      "id": "CTR-505202E08FD1",
+      "org_id": "ORG-DEMO-NORTHSTAR-001",
+      "contract_code": "SS-SAAS-002",
+      "title": "B2B SaaS Channel Reseller & Co-Sell Partnership",
+      "counterparty": "Apex Enterprise Partners (Studio_A)",
+      "contract_type": "saas_partnership",
+      "currency": "USD",
+      "status": "PROCESSED",
+      "created_by": "USR-DEMO-ADMIN-001",
+      "created_by_email": "demo.admin@northstar-demo.example",
+      "created_at": "2026-11-28T16:31:55.693Z",
+      "updated_at": "2026-11-28T16:31:55.693Z",
+      "submitted_for_review_at": "2026-11-28T16:31:55.693Z",
+      "submitted_by": "demo.admin@northstar-demo.example",
+      "approved_at": "2026-11-28T16:31:55.693Z",
+      "approved_by": "demo.admin@northstar-demo.example",
+      "rejected_at": null,
+      "rejected_by": null,
+      "rejection_reason": null,
+      "last_error": null,
+      "current_version_number": 2,
+      "versions": [
+        {
+          "version_number": 1,
+          "created_at": "2026-11-28T16:31:55.693Z",
+          "created_by": "USR-DEMO-ADMIN-001",
+          "created_by_email": "demo.admin@northstar-demo.example",
+          "change_summary": "Initial master reseller agreement",
+          "is_amendment": false,
+          "original_file_name": "SS-SAAS-002-v1.txt",
+          "original_text": "B2B SAAS CHANNEL RESELLER & CO-SELL AGREEMENT\nContract Reference: SS-SAAS-002\nParties: Meridian Cloud Inc. (\"Creator\" / ISV) and Apex Enterprise Partners (\"Studio_A\" / Channel Partner)\nCurrency: USD\n\nSection 1. Revenue Definitions\n1.1 \"Gross Billings\" means total invoiced and collected enterprise subscription fees from Referred Customers.\n1.2 \"Net Revenue\" is explicitly defined as Gross Billings minus the 5.0% Cloud Infrastructure & Billing Fee (\"Platform_Fee\"). All revenue tier thresholds in Section 2 are explicitly measured on cumulative Net Revenue.\n\nSection 2. Waterfall Distribution Priority\n2.1 First Priority — Platform Infrastructure Fee: Meridian Cloud Inc. (\"Platform_Fee\") retains 5.0% of Gross Billings to cover hosting, metering, and payment rail costs.\n2.2 Second Priority — Partner Enablement Recoupment: Studio_A shall recoup 100% of its co-sell onboarding investment up to a strict cap of $4,000.00 USD before net profit splits commence.\n2.3 Third Priority — Tier 1 Net Revenue Split: For cumulative Net Revenue from $4,000.00 up to $25,000.00, proceeds are split 65% to Creator (ISV) and 35% to Studio_A (Channel Partner).\n2.4 Fourth Priority — Tier 2 Net Revenue Split: For cumulative Net Revenue exceeding $25,000.00, proceeds are split 75% to Creator (ISV) and 25% to Studio_A (Channel Partner).\n\nSection 3. Payment Terms\n3.1 Payouts settle quarterly via ACH in USD with a minimum disbursement threshold of $250.00.",
+          "has_pdf_attachment": false,
+          "pdf_sha256": null,
+          "status": "APPROVED",
+          "rules_graph": {
+            "contract_id": "SS-SAAS-002",
+            "contract_title": "B2B SaaS Channel Reseller & Co-Sell Partnership",
+            "contract_type": "saas_partnership",
+            "currency": "USD",
+            "effective_date": "2026-10-01",
+            "termination_conditions": [
+              "30-day written notice after initial 12-month term."
+            ],
+            "revenue_definition": {
+              "gross_definition": "Total invoiced and collected enterprise subscription fees from Referred Customers.",
+              "net_definition": "Gross Billings minus the 5.0% Cloud Infrastructure & Billing Fee.",
+              "exclusions": [
+                "Sales tax",
+                "VAT"
+              ],
+              "refunds_chargebacks_policy": "Refunds offset gross billings in the period settled.",
+              "source_clause": "Section 1.1–1.2"
+            },
+            "threshold_basis": "net",
+            "deduction_order_status": "explicit",
+            "platform_fees": [
+              {
+                "name": "Cloud Infrastructure & Billing Fee",
+                "rate": "0.05",
+                "fixed_amount": null,
+                "deduction_priority": 1,
+                "deduction_basis": "gross",
+                "source_clause": "Section 2.1"
+              }
+            ],
+            "minimum_guarantees": [],
+            "amendments_and_overrides": [],
+            "clause_relationships": [
+              {
+                "id": "REL-01",
+                "source_clause": "Section 1.2",
+                "target_clause": "Section 2.3",
+                "relationship_type": "defines_term_for",
+                "explanation": "Defines Net Revenue after 5% fee as threshold basis for ARR tiers."
+              }
+            ],
+            "rules": [
+              {
+                "rule_id": "RULE-01",
+                "step": 1,
+                "type": "platform_fee",
+                "label": "Cloud Infrastructure & Billing Fee (5%)",
+                "recipient": "Platform_Fee",
+                "deduction_priority": 1,
+                "threshold_basis": "gross",
+                "rate": "0.05",
+                "fixed_amount": null,
+                "deduction_basis": "gross",
+                "cap": null,
+                "lower_bound": null,
+                "upper_bound": null,
+                "creator_share": null,
+                "studio_share": null,
+                "deduction_condition": null,
+                "payment_condition": null,
+                "source_clause": "Section 2.1",
+                "clause_excerpt": "Meridian Cloud Inc. retains 5.0% of Gross Billings.",
+                "confidence": "high",
+                "requires_human_review": false,
+                "explanation": {
+                  "meaning": "Deducts 5% platform infrastructure fee off the top.",
+                  "waterfall_impact": "Reduces Gross Billings before recoupment and ARR splits.",
+                  "supporting_clause": "Section 2.1",
+                  "uncertainty": null
+                }
+              },
+              {
+                "rule_id": "RULE-02",
+                "step": 2,
+                "type": "recoupment",
+                "label": "Partner Enablement Recoupment ($4,000 Cap)",
+                "recipient": "Studio_A",
+                "deduction_priority": 2,
+                "threshold_basis": "not_applicable",
+                "rate": null,
+                "fixed_amount": null,
+                "deduction_basis": "remaining_pool",
+                "cap": "4000.00",
+                "lower_bound": null,
+                "upper_bound": null,
+                "creator_share": null,
+                "studio_share": null,
+                "deduction_condition": null,
+                "payment_condition": null,
+                "source_clause": "Section 2.2",
+                "clause_excerpt": "Studio_A shall recoup 100% up to a strict cap of $4,000.00 USD.",
+                "confidence": "high",
+                "requires_human_review": false,
+                "explanation": {
+                  "meaning": "Directs remaining pool to Studio_A until $4,000.00 is recouped.",
+                  "waterfall_impact": "Delays split distributions until onboarding cap is satisfied.",
+                  "supporting_clause": "Section 2.2",
+                  "uncertainty": null
+                }
+              },
+              {
+                "rule_id": "RULE-03",
+                "step": 3,
+                "type": "tiered_split",
+                "label": "Tier I Split ($0 - $10,000 Net: 65/35)",
+                "recipient": "Studio_A",
+                "deduction_priority": 3,
+                "threshold_basis": "net",
+                "rate": null,
+                "fixed_amount": null,
+                "deduction_basis": null,
+                "cap": null,
+                "lower_bound": "0.00",
+                "upper_bound": "10000.00",
+                "creator_share": "0.65",
+                "studio_share": "0.35",
+                "deduction_condition": null,
+                "payment_condition": null,
+                "source_clause": "Section 2.3",
+                "clause_excerpt": "First $10,000.00 of Net Revenue split 65% Creator / 35% Studio_A.",
+                "confidence": "high",
+                "requires_human_review": false,
+                "explanation": {
+                  "meaning": "Allocates 65% ISV / Creator and 35% Channel Partner up to $10k net.",
+                  "waterfall_impact": "Applies to marginal cumulative Net Revenue up to $10,000.",
+                  "supporting_clause": "Section 2.3",
+                  "uncertainty": null
+                }
+              },
+              {
+                "rule_id": "RULE-04",
+                "step": 4,
+                "type": "tiered_split",
+                "label": "Tier II Split (Above $10,000 Net: 75/25)",
+                "recipient": "Studio_A",
+                "deduction_priority": 4,
+                "threshold_basis": "net",
+                "rate": null,
+                "fixed_amount": null,
+                "deduction_basis": null,
+                "cap": null,
+                "lower_bound": "10000.00",
+                "upper_bound": null,
+                "creator_share": "0.75",
+                "studio_share": "0.25",
+                "deduction_condition": null,
+                "payment_condition": null,
+                "source_clause": "Section 2.4",
+                "clause_excerpt": "Net Revenue above $10,000.00 split 75% Creator / 25% Studio_A.",
+                "confidence": "high",
+                "requires_human_review": false,
+                "explanation": {
+                  "meaning": "Escalates Creator/ISV share to 75% above $10k cumulative Net Revenue.",
+                  "waterfall_impact": "Increases ISV retention at higher ARR volume.",
+                  "supporting_clause": "Section 2.4",
+                  "uncertainty": null
+                }
+              }
+            ],
+            "payment_conditions": [
+              {
+                "condition": "Net 30 quarterly settlement",
+                "minimum_payout": "100.00",
+                "schedule": "Monthly",
+                "source_clause": "Section 3.1"
+              }
+            ],
+            "conflicting_clauses": [],
+            "ambiguities": [],
+            "validation_warnings": [],
+            "needs_human_review": false,
+            "summary_explanation": "5% cloud platform fee deducted first, followed by $4,000 Studio_A recoupment, then 65/35 and 75/25 tiered splits on Net Revenue.",
+            "approved": true,
+            "rules_hash": "93b80b2190cd4cc39325e6b3912532093e619c43145012efeee882cc8e75457e"
+          },
+          "rules_hash": "93b80b2190cd4cc39325e6b3912532093e619c43145012efeee882cc8e75457e",
+          "compile_error": null,
+          "telemetry": null
+        },
+        {
+          "version_number": 2,
+          "created_at": "2026-11-28T16:31:55.693Z",
+          "created_by": "USR-DEMO-ADMIN-001",
+          "created_by_email": "demo.admin@northstar-demo.example",
+          "change_summary": "Amendment 1.1: Cloud Infrastructure Fee reduced from 5.0% to 4.0%",
+          "is_amendment": true,
+          "original_file_name": "SS-SAAS-002-v2-Amendment.txt",
+          "original_text": "B2B SAAS CHANNEL RESELLER & CO-SELL AGREEMENT\nContract Reference: SS-SAAS-002\nParties: Meridian Cloud Inc. (\"Creator\" / ISV) and Apex Enterprise Partners (\"Studio_A\" / Channel Partner)\nCurrency: USD\n\nSection 1. Revenue Definitions\n1.1 \"Gross Billings\" means total invoiced and collected enterprise subscription fees from Referred Customers.\n1.2 \"Net Revenue\" is explicitly defined as Gross Billings minus the 5.0% Cloud Infrastructure & Billing Fee (\"Platform_Fee\"). All revenue tier thresholds in Section 2 are explicitly measured on cumulative Net Revenue.\n\nSection 2. Waterfall Distribution Priority\n2.1 First Priority — Platform Infrastructure Fee: Meridian Cloud Inc. (\"Platform_Fee\") retains 5.0% of Gross Billings to cover hosting, metering, and payment rail costs.\n2.2 Second Priority — Partner Enablement Recoupment: Studio_A shall recoup 100% of its co-sell onboarding investment up to a strict cap of $4,000.00 USD before net profit splits commence.\n2.3 Third Priority — Tier 1 Net Revenue Split: For cumulative Net Revenue from $4,000.00 up to $25,000.00, proceeds are split 65% to Creator (ISV) and 35% to Studio_A (Channel Partner).\n2.4 Fourth Priority — Tier 2 Net Revenue Split: For cumulative Net Revenue exceeding $25,000.00, proceeds are split 75% to Creator (ISV) and 25% to Studio_A (Channel Partner).\n\nSection 3. Payment Terms\n3.1 Payouts settle quarterly via ACH in USD with a minimum disbursement threshold of $250.00.\n\nAmendment 1.1 (Effective November 1, 2026): Section 2.1 is amended to reduce the Cloud Infrastructure & Billing Fee from 5.0% to 4.0% of Gross Billings.",
+          "has_pdf_attachment": false,
+          "pdf_sha256": null,
+          "status": "PROCESSED",
+          "rules_graph": {
+            "contract_id": "SS-SAAS-002",
+            "contract_title": "B2B SaaS Channel Reseller & Co-Sell Partnership",
+            "contract_type": "saas_partnership",
+            "currency": "USD",
+            "effective_date": "2026-11-01",
+            "termination_conditions": [
+              "30-day written notice after initial 12-month term."
+            ],
+            "revenue_definition": {
+              "gross_definition": "Total invoiced and collected enterprise subscription fees from Referred Customers.",
+              "net_definition": "Gross Billings minus the 5.0% Cloud Infrastructure & Billing Fee.",
+              "exclusions": [
+                "Sales tax",
+                "VAT"
+              ],
+              "refunds_chargebacks_policy": "Refunds offset gross billings in the period settled.",
+              "source_clause": "Section 1.1–1.2"
+            },
+            "threshold_basis": "net",
+            "deduction_order_status": "explicit",
+            "platform_fees": [
+              {
+                "name": "Cloud Infrastructure & Billing Fee",
+                "rate": "0.04",
+                "fixed_amount": null,
+                "deduction_priority": 1,
+                "deduction_basis": "gross",
+                "source_clause": "Amendment 1.1"
+              }
+            ],
+            "minimum_guarantees": [],
+            "amendments_and_overrides": [
+              {
+                "amendment_clause": "Amendment 1.1",
+                "overrides_clause": "Section 2.1",
+                "effect_summary": "Reduces Cloud Infrastructure & Billing Fee from 5.0% to 4.0%.",
+                "resolution_status": "applied"
+              }
+            ],
+            "clause_relationships": [
+              {
+                "id": "REL-01",
+                "source_clause": "Section 1.2",
+                "target_clause": "Section 2.3",
+                "relationship_type": "defines_term_for",
+                "explanation": "Defines Net Revenue after 5% fee as threshold basis for ARR tiers."
+              }
+            ],
+            "rules": [
+              {
+                "rule_id": "RULE-01",
+                "step": 1,
+                "type": "platform_fee",
+                "label": "Cloud Infrastructure & Billing Fee (4% Amended)",
+                "recipient": "Platform_Fee",
+                "deduction_priority": 1,
+                "threshold_basis": "gross",
+                "rate": "0.04",
+                "fixed_amount": null,
+                "deduction_basis": "gross",
+                "cap": null,
+                "lower_bound": null,
+                "upper_bound": null,
+                "creator_share": null,
+                "studio_share": null,
+                "deduction_condition": null,
+                "payment_condition": null,
+                "source_clause": "Amendment 1.1",
+                "clause_excerpt": "Amendment 1.1 reduces Cloud Infrastructure Fee from 5.0% to 4.0%.",
+                "confidence": "high",
+                "requires_human_review": false,
+                "explanation": {
+                  "meaning": "Deducts 5% platform infrastructure fee off the top.",
+                  "waterfall_impact": "Reduces Gross Billings before recoupment and ARR splits.",
+                  "supporting_clause": "Section 2.1",
+                  "uncertainty": null
+                }
+              },
+              {
+                "rule_id": "RULE-02",
+                "step": 2,
+                "type": "recoupment",
+                "label": "Partner Enablement Recoupment ($4,000 Cap)",
+                "recipient": "Studio_A",
+                "deduction_priority": 2,
+                "threshold_basis": "not_applicable",
+                "rate": null,
+                "fixed_amount": null,
+                "deduction_basis": "remaining_pool",
+                "cap": "4000.00",
+                "lower_bound": null,
+                "upper_bound": null,
+                "creator_share": null,
+                "studio_share": null,
+                "deduction_condition": null,
+                "payment_condition": null,
+                "source_clause": "Section 2.2",
+                "clause_excerpt": "Studio_A shall recoup 100% up to a strict cap of $4,000.00 USD.",
+                "confidence": "high",
+                "requires_human_review": false,
+                "explanation": {
+                  "meaning": "Directs remaining pool to Studio_A until $4,000.00 is recouped.",
+                  "waterfall_impact": "Delays split distributions until onboarding cap is satisfied.",
+                  "supporting_clause": "Section 2.2",
+                  "uncertainty": null
+                }
+              },
+              {
+                "rule_id": "RULE-03",
+                "step": 3,
+                "type": "tiered_split",
+                "label": "Tier I Split ($0 - $10,000 Net: 65/35)",
+                "recipient": "Studio_A",
+                "deduction_priority": 3,
+                "threshold_basis": "net",
+                "rate": null,
+                "fixed_amount": null,
+                "deduction_basis": null,
+                "cap": null,
+                "lower_bound": "0.00",
+                "upper_bound": "10000.00",
+                "creator_share": "0.65",
+                "studio_share": "0.35",
+                "deduction_condition": null,
+                "payment_condition": null,
+                "source_clause": "Section 2.3",
+                "clause_excerpt": "First $10,000.00 of Net Revenue split 65% Creator / 35% Studio_A.",
+                "confidence": "high",
+                "requires_human_review": false,
+                "explanation": {
+                  "meaning": "Allocates 65% ISV / Creator and 35% Channel Partner up to $10k net.",
+                  "waterfall_impact": "Applies to marginal cumulative Net Revenue up to $10,000.",
+                  "supporting_clause": "Section 2.3",
+                  "uncertainty": null
+                }
+              },
+              {
+                "rule_id": "RULE-04",
+                "step": 4,
+                "type": "tiered_split",
+                "label": "Tier II Split (Above $10,000 Net: 75/25)",
+                "recipient": "Studio_A",
+                "deduction_priority": 4,
+                "threshold_basis": "net",
+                "rate": null,
+                "fixed_amount": null,
+                "deduction_basis": null,
+                "cap": null,
+                "lower_bound": "10000.00",
+                "upper_bound": null,
+                "creator_share": "0.75",
+                "studio_share": "0.25",
+                "deduction_condition": null,
+                "payment_condition": null,
+                "source_clause": "Section 2.4",
+                "clause_excerpt": "Net Revenue above $10,000.00 split 75% Creator / 25% Studio_A.",
+                "confidence": "high",
+                "requires_human_review": false,
+                "explanation": {
+                  "meaning": "Escalates Creator/ISV share to 75% above $10k cumulative Net Revenue.",
+                  "waterfall_impact": "Increases ISV retention at higher ARR volume.",
+                  "supporting_clause": "Section 2.4",
+                  "uncertainty": null
+                }
+              }
+            ],
+            "payment_conditions": [
+              {
+                "condition": "Net 30 quarterly settlement",
+                "minimum_payout": "100.00",
+                "schedule": "Monthly",
+                "source_clause": "Section 3.1"
+              }
+            ],
+            "conflicting_clauses": [],
+            "ambiguities": [],
+            "validation_warnings": [],
+            "needs_human_review": false,
+            "summary_explanation": "Amended 4% cloud platform fee (Amendment 1.1), $4,000 Studio_A recoupment, and 65/35 -> 75/25 Net Revenue splits.",
+            "approved": true,
+            "rules_hash": "1cdf545be171c80400b8fda15fdaa6dc22046cc4ca9a719408f3c2bc9b03b042",
+            "approved_at": "2026-11-28T16:31:55.631Z",
+            "approved_by": "demo.admin@northstar-demo.example (Pilot Sandbox Review)"
+          },
+          "rules_hash": "1cdf545be171c80400b8fda15fdaa6dc22046cc4ca9a719408f3c2bc9b03b042",
+          "compile_error": null,
+          "telemetry": null
+        }
+      ]
+    },
+    {
+      "id": "CTR-4932984D40CE",
+      "org_id": "ORG-DEMO-NORTHSTAR-001",
+      "contract_code": "SS-CREATOR-001",
+      "title": "Creator–Studio Production & Recoupment Agreement",
+      "counterparty": "Aria Vance (Creator) & Studio_A",
+      "contract_type": "creator_studio",
+      "currency": "USD",
+      "status": "NEEDS_REVIEW",
+      "created_by": "USR-DEMO-ADMIN-001",
+      "created_by_email": "demo.admin@northstar-demo.example",
+      "created_at": "2026-11-28T16:31:55.693Z",
+      "updated_at": "2026-11-28T16:31:55.693Z",
+      "submitted_for_review_at": "2026-11-28T16:31:55.693Z",
+      "submitted_by": "demo.admin@northstar-demo.example",
+      "approved_at": null,
+      "approved_by": null,
+      "rejected_at": null,
+      "rejected_by": null,
+      "rejection_reason": null,
+      "last_error": null,
+      "current_version_number": 1,
+      "versions": [
+        {
+          "version_number": 1,
+          "created_at": "2026-11-28T16:31:55.693Z",
+          "created_by": "USR-DEMO-ADMIN-001",
+          "created_by_email": "demo.admin@northstar-demo.example",
+          "change_summary": "Initial upload — flagged for Gross/Net threshold review",
+          "is_amendment": false,
+          "original_file_name": "SS-CREATOR-001.txt",
+          "original_text": "CREATOR–STUDIO PRODUCTION & REVENUE SHARING AGREEMENT\nContract Reference: SS-CREATOR-001\nEffective Date: November 1, 2026\nParties: Aria Vance (\"Creator\") and Northstar Digital Studio LLC (\"Studio_A\")\nCurrency: USD\n\nSection 1. Definitions & Gross Receipts\n1.1 \"Gross Revenue\" means all cash receipts actually collected from digital subscriptions, storefront purchases, and licensing fees attributable to the Series before any deductions.\n1.2 \"Payment Processing Fee\" means the third-party merchant gateway fee equal to 3.0% of Gross Revenue, retained by the Payment_Gateway prior to studio settlement.\n\nSection 2. Waterfall & Revenue Allocation\n2.1 Production Advance Recoupment: Prior to any revenue split between Creator and Studio_A, Studio_A shall recoup 100% of its documented production advance up to an aggregate cap of $1,500.00 USD (\"Recoupment Cap\").\n2.2 Tier I Revenue Split: For cumulative revenue above $1,500.00 up to $5,000.00, net distributable proceeds shall be split 70% to Creator and 30% to Studio_A. (Note: This clause refers to \"cumulative revenue\" without explicitly stating whether the $5,000.00 threshold is measured on Gross Revenue or Net Revenue after Payment Processing Fees.)\n2.3 Tier II Escalator Split: For cumulative revenue exceeding $5,000.00, proceeds shall be split 80% to Creator and 20% to Studio_A.\n\nSection 3. Payment & Settlement Conditions\n3.1 Settlements are calculated monthly in USD and disbursed within 15 days of period close, provided the Creator payable balance exceeds $50.00.",
+          "has_pdf_attachment": false,
+          "pdf_sha256": null,
+          "status": "NEEDS_REVIEW",
+          "rules_graph": {
+            "contract_id": "SS-CREATOR-001",
+            "contract_title": "Creator–Studio Production & Recoupment Agreement",
+            "contract_type": "creator_studio",
+            "currency": "USD",
+            "effective_date": "2026-11-01",
+            "termination_conditions": [],
+            "revenue_definition": {
+              "gross_definition": "All cash receipts collected from digital subscriptions, storefront, and licensing.",
+              "net_definition": "Gross Revenue minus 3.0% Payment Processing Fee.",
+              "exclusions": [
+                "Sales tax"
+              ],
+              "refunds_chargebacks_policy": "Deducted before settlement.",
+              "source_clause": "Section 1.1–1.2"
+            },
+            "threshold_basis": "requires_confirmation",
+            "deduction_order_status": "explicit",
+            "platform_fees": [
+              {
+                "name": "Payment Processing Fee",
+                "rate": "0.03",
+                "fixed_amount": null,
+                "deduction_priority": 1,
+                "deduction_basis": "gross",
+                "source_clause": "Section 1.2"
+              }
+            ],
+            "minimum_guarantees": [],
+            "amendments_and_overrides": [],
+            "clause_relationships": [
+              {
+                "id": "REL-CR-1",
+                "source_clause": "Section 1.2",
+                "target_clause": "Section 2.2",
+                "relationship_type": "modifies_threshold_for",
+                "explanation": "3% fee creates divergence between Gross vs. Net $5,000 tier threshold."
+              }
+            ],
+            "rules": [
+              {
+                "rule_id": "RULE-01",
+                "step": 1,
+                "type": "platform_fee",
+                "label": "Stripe Payment Processing Fee (3%)",
+                "recipient": "Payment_Gateway",
+                "deduction_priority": 1,
+                "threshold_basis": "gross",
+                "rate": "0.03",
+                "fixed_amount": null,
+                "deduction_basis": "gross",
+                "cap": null,
+                "lower_bound": null,
+                "upper_bound": null,
+                "creator_share": null,
+                "studio_share": null,
+                "deduction_condition": null,
+                "payment_condition": null,
+                "source_clause": "Section 1.2",
+                "clause_excerpt": "3.0% of Gross Revenue retained by Payment_Gateway.",
+                "confidence": "high",
+                "requires_human_review": false,
+                "explanation": {
+                  "meaning": "Deducts 3% gateway fee prior to studio settlement.",
+                  "waterfall_impact": "Reduces Gross Revenue before recoupment.",
+                  "supporting_clause": "Section 1.2",
+                  "uncertainty": null
+                }
+              },
+              {
+                "rule_id": "RULE-02",
+                "step": 2,
+                "type": "recoupment",
+                "label": "Production Advance Recoupment ($1,500 Cap)",
+                "recipient": "Studio_A",
+                "deduction_priority": 2,
+                "threshold_basis": "not_applicable",
+                "rate": null,
+                "fixed_amount": null,
+                "deduction_basis": "remaining_pool",
+                "cap": "1500.00",
+                "lower_bound": null,
+                "upper_bound": null,
+                "creator_share": null,
+                "studio_share": null,
+                "deduction_condition": null,
+                "payment_condition": null,
+                "source_clause": "Section 2.1",
+                "clause_excerpt": "Studio_A shall recoup 100% up to $1,500.00 USD.",
+                "confidence": "high",
+                "requires_human_review": false,
+                "explanation": {
+                  "meaning": "Studio_A recoups up to $1,500 advance before splits.",
+                  "waterfall_impact": "First $1,500 of net receipts goes to Studio_A.",
+                  "supporting_clause": "Section 2.1",
+                  "uncertainty": null
+                }
+              },
+              {
+                "rule_id": "RULE-03",
+                "step": 3,
+                "type": "tiered_split",
+                "label": "Tier I Split ($1,500 - $5,000: 70/30)",
+                "recipient": "Studio_A",
+                "deduction_priority": 3,
+                "threshold_basis": "requires_confirmation",
+                "rate": null,
+                "fixed_amount": null,
+                "deduction_basis": null,
+                "cap": null,
+                "lower_bound": "1500.00",
+                "upper_bound": "5000.00",
+                "creator_share": "0.70",
+                "studio_share": "0.30",
+                "deduction_condition": null,
+                "payment_condition": null,
+                "source_clause": "Section 2.2",
+                "clause_excerpt": "For cumulative revenue above $1,500 up to $5,000: 70% Creator / 30% Studio_A.",
+                "confidence": "medium",
+                "requires_human_review": true,
+                "explanation": {
+                  "meaning": "70/30 split up to $5,000 cumulative revenue.",
+                  "waterfall_impact": "Requires operator confirmation on Gross vs. Net threshold basis.",
+                  "supporting_clause": "Section 2.2",
+                  "uncertainty": "Clause does not state whether $5,000 threshold is Gross or Net."
+                }
+              },
+              {
+                "rule_id": "RULE-04",
+                "step": 4,
+                "type": "tiered_split",
+                "label": "Tier II Escalator (Above $5,000: 80/20)",
+                "recipient": "Studio_A",
+                "deduction_priority": 4,
+                "threshold_basis": "requires_confirmation",
+                "rate": null,
+                "fixed_amount": null,
+                "deduction_basis": null,
+                "cap": null,
+                "lower_bound": "5000.00",
+                "upper_bound": null,
+                "creator_share": "0.80",
+                "studio_share": "0.20",
+                "deduction_condition": null,
+                "payment_condition": null,
+                "source_clause": "Section 2.3",
+                "clause_excerpt": "For cumulative revenue exceeding $5,000: 80% Creator / 20% Studio_A.",
+                "confidence": "medium",
+                "requires_human_review": true,
+                "explanation": {
+                  "meaning": "Escalates Creator share to 80% above $5,000.",
+                  "waterfall_impact": "Depends on confirmed threshold basis from Section 2.2.",
+                  "supporting_clause": "Section 2.3",
+                  "uncertainty": "Depends on Gross vs. Net confirmation."
+                }
+              }
+            ],
+            "payment_conditions": [
+              {
+                "condition": "Monthly payout above $50.00",
+                "minimum_payout": "50.00",
+                "schedule": "Monthly",
+                "source_clause": "Section 3.1"
+              }
+            ],
+            "conflicting_clauses": [],
+            "ambiguities": [
+              {
+                "id": "AMB-THRESHOLD-01",
+                "field": "threshold_basis",
+                "severity": "blocking",
+                "title": "Gross vs. Net Cumulative Tier Basis",
+                "description": "Section 2.2 references \"cumulative revenue\" at $5,000.00 without specifying Gross Revenue vs. Net Revenue after the 3% Payment Processing Fee.",
+                "source_clauses": [
+                  "Section 1.2",
+                  "Section 2.2"
+                ],
+                "recommended_resolution": "Confirm whether $5,000 threshold is measured on Gross or Net revenue.",
+                "options": [
+                  {
+                    "value": "net",
+                    "label": "Net Revenue Basis (After 3% Fee)",
+                    "impact_summary": "Tier II escalator triggers after $5,000 net of processing fees."
+                  },
+                  {
+                    "value": "gross",
+                    "label": "Gross Revenue Basis (Before 3% Fee)",
+                    "impact_summary": "Tier II escalator triggers earlier once gross receipts pass $5,000."
+                  }
+                ]
+              }
+            ],
+            "validation_warnings": [
+              {
+                "code": "AMBIGUOUS_THRESHOLD_BASIS",
+                "severity": "error",
+                "message": "Revenue threshold basis (gross vs. net) is ambiguous in the contract text and requires human confirmation before execution.",
+                "source_clause": "Section 1.1–1.2"
+              }
+            ],
+            "needs_human_review": true,
+            "summary_explanation": "Extracted 3% gateway fee, $1,500 recoupment, and 70/30 -> 80/20 splits; blocked on Gross vs. Net tier confirmation.",
+            "approved": false,
+            "rules_hash": "a22eb352faaa5757f2ece1ac610772fc81bb7c7d89cedc34d2ea1a46d54ca2a8"
+          },
+          "rules_hash": null,
+          "compile_error": null,
+          "telemetry": null
+        }
+      ]
+    }
+  ],
+  "calculations": [
+    {
+      "id": "CALC-2EB39829F342",
+      "org_id": "ORG-DEMO-NORTHSTAR-001",
+      "contract_record_id": "CTR-505202E08FD1",
+      "contract_code": "SS-SAAS-002",
+      "contract_title": "B2B SaaS Channel Reseller & Co-Sell Partnership",
+      "version_number": 2,
+      "rules_hash": "1cdf545be171c80400b8fda15fdaa6dc22046cc4ca9a719408f3c2bc9b03b042",
+      "period_label": "2026-11",
+      "period_start": "2026-11-01",
+      "period_end": "2026-11-30",
+      "inputs": {
+        "gross_revenue": "32000.00",
+        "prior_cumulative_revenue": "0.00",
+        "prior_recouped_by_recipient": {
+          "Studio_A": "0.00"
+        },
+        "rounding_mode": "ROUND_HALF_EVEN"
+      },
+      "result": {
+        "contract_id": "SS-SAAS-002",
+        "currency": "USD",
+        "gross_revenue": "32000.00",
+        "total_fees_deducted": "1280.00",
+        "net_distributable_revenue": "30720.00",
+        "total_recouped": "4000.00",
+        "threshold_basis_applied": "net",
+        "rounding_mode": "ROUND_HALF_EVEN",
+        "recipient_totals": {
+          "Platform_Fee": "1280.00",
+          "Studio_A": "11549.79",
+          "Creator": "19170.21"
+        },
+        "recoupment_status": {
+          "Studio_A": {
+            "cap": "4000.00",
+            "prior_recouped": "0.00",
+            "recouped_this_period": "4000.00",
+            "cumulative_recouped": "4000.00",
+            "remaining_to_recoup": "0.00"
+          }
+        },
+        "steps": [
+          {
+            "step": 1,
+            "type": "platform_fee",
+            "label": "Cloud Infrastructure & Billing Fee (4% Amended)",
+            "source_clause": "Amendment 1.1",
+            "input_pool": "32000.00",
+            "deducted_or_allocated": "1280.00",
+            "remaining_pool": "30720.00",
+            "breakdown_by_party": {
+              "Platform_Fee": "1280.00"
+            },
+            "formula_expression": "(32000.00 × 0.04) = $1280.00",
+            "rounding_adjustment": "0.00",
+            "notes": "Deducted on gross basis before downstream distributions."
+          },
+          {
+            "step": 2,
+            "type": "recoupment",
+            "label": "Partner Enablement Recoupment ($4,000 Cap)",
+            "source_clause": "Section 2.2",
+            "input_pool": "30720.00",
+            "deducted_or_allocated": "4000.00",
+            "remaining_pool": "26720.00",
+            "breakdown_by_party": {
+              "Studio_A": "4000.00"
+            },
+            "formula_expression": "min(pool $30720.00, cap $4000.00 - prior $0.00) = $4000.00",
+            "rounding_adjustment": "0.00",
+            "notes": "Remaining unrecouped balance after period: $0.00."
+          },
+          {
+            "step": 3,
+            "type": "tiered_split",
+            "label": "Tier I Split ($0 - $10,000 Net: 65/35)",
+            "source_clause": "Section 2.3",
+            "input_pool": "26720.00",
+            "deducted_or_allocated": "8697.92",
+            "remaining_pool": "18022.08",
+            "breakdown_by_party": {
+              "Creator": "5653.65",
+              "Studio_A": "3044.27"
+            },
+            "formula_expression": "Tier [$0.00–$10000.00] (net basis): $8697.92 × (65.00% / 35.00%) = Creator $5653.65 + Studio_A $3044.27",
+            "rounding_adjustment": "0.00",
+            "notes": "Period window [$0.00–$30720.00] overlapped tier by $10000.00."
+          },
+          {
+            "step": 4,
+            "type": "tiered_split",
+            "label": "Tier II Split (Above $10,000 Net: 75/25)",
+            "source_clause": "Section 2.4",
+            "input_pool": "18022.08",
+            "deducted_or_allocated": "18022.08",
+            "remaining_pool": "0.00",
+            "breakdown_by_party": {
+              "Creator": "13516.56",
+              "Studio_A": "4505.52"
+            },
+            "formula_expression": "Tier [$10000.00–∞] (net basis): $18022.08 × (75.00% / 25.00%) = Creator $13516.56 + Studio_A $4505.52",
+            "rounding_adjustment": "0.00",
+            "notes": "Period window [$0.00–$30720.00] overlapped tier by $20720.00."
+          }
+        ],
+        "reconciliation_check": {
+          "sum_all_allocations": "32000.00",
+          "gross_revenue": "32000.00",
+          "discrepancy": "0.00",
+          "balanced": true
+        },
+        "engine_metadata": {
+          "python_version": "3.11.2",
+          "decimal_precision": 28,
+          "rules_hash": "1cdf545be171c80400b8fda15fdaa6dc22046cc4ca9a719408f3c2bc9b03b042"
+        }
+      },
+      "payout_status": "CALCULATED",
+      "payment_reference": null,
+      "paid_confirmed_at": null,
+      "paid_confirmed_by": null,
+      "calculated_by": "USR-DEMO-ADMIN-001",
+      "calculated_by_email": "demo.admin@northstar-demo.example",
+      "calculated_at": "2026-11-28T16:31:55.693Z",
+      "ledger_entry_hash": "7cd49e720ffa315a70e626c081e43b2160e675e5fa4492a52f986da493036a3c"
+    }
+  ],
+  "webhook_audits": [],
+  "idempotency_records": [],
+  "auth_sessions": [],
+  "activity_events": [
+    {
+      "id": "ACT-22C0E627A102",
+      "timestamp": "2026-11-28T16:31:55.695Z",
+      "org_id": "ORG-DEMO-NORTHSTAR-001",
+      "contract_record_id": null,
+      "contract_code": null,
+      "version_number": null,
+      "event_type": "SANDBOX_SEEDED",
+      "actor_user_id": "USR-DEMO-ADMIN-001",
+      "actor_email": "demo.admin@northstar-demo.example",
+      "actor_role": "ADMIN",
+      "summary": "Initialized isolated Pilot Sandbox with 2 contracts and 1 Python Decimal settlement period.",
+      "source_clauses": [
+        "Section 1.2",
+        "Section 2.1",
+        "Amendment 1.1"
+      ],
+      "ledger_entry_hash": "7cd49e720ffa315a70e626c081e43b2160e675e5fa4492a52f986da493036a3c"
+    }
+  ]
+}
