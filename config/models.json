@@ -1,7 +1,7 @@
 {
   "compiler": {
     "role": "Gemini 4 Neon — Contract Compiler",
-    "modelId": "gemini-4-neon",
+    "modelId": "gemini-3.1-flash-lite",
     "thinkingLevel": "LOW",
     "defaultThinkingLevel": "LOW",
     "maxThinkingLevel": "MEDIUM",
